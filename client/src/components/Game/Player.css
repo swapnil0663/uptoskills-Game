@@ -1,0 +1,119 @@
+.player {
+  z-index: 100;
+  transition: left 0.05s linear;
+}
+
+.player-character {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Head */
+.player-head {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  border-radius: 50%;
+  border: 3px solid #333;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.player-head::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #333;
+  border-radius: 50%;
+  top: 8px;
+  left: 6px;
+}
+
+.player-head::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #333;
+  border-radius: 50%;
+  top: 8px;
+  right: 6px;
+}
+
+/* Body */
+.player-body {
+  width: 28px;
+  height: 22px;
+  background: linear-gradient(135deg, #4ECDC4, #44A08D);
+  border-radius: 8px;
+  border: 2px solid #333;
+  position: relative;
+  margin-top: -3px;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Arms */
+.player-arm {
+  width: 8px;
+  height: 18px;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  border-radius: 4px;
+  border: 2px solid #333;
+  position: absolute;
+  top: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.player-arm-left {
+  left: 8px;
+}
+
+.player-arm-right {
+  right: 8px;
+}
+
+/* Legs */
+.player-leg {
+  width: 8px;
+  height: 16px;
+  background: linear-gradient(135deg, #2C3E50, #34495E);
+  border-radius: 3px;
+  border: 2px solid #333;
+  position: absolute;
+  bottom: -2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.player-leg-left {
+  left: 14px;
+}
+
+.player-leg-right {
+  right: 14px;
+}
+
+/* Walking Animation */
+@keyframes walk {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.player.walking .player-leg {
+  animation: walk 0.3s ease-in-out infinite;
+}
+
+.player.walking .player-leg-left {
+  animation-delay: 0.15s;
+}

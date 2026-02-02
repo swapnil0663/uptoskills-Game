@@ -1,0 +1,65 @@
+.interactable {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 50;
+}
+
+.interactable-icon {
+  font-size: 48px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.interactable:hover .interactable-icon {
+  transform: scale(1.2);
+}
+
+.interactable.nearby .interactable-icon {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.interact-prompt {
+  position: absolute;
+  top: -40px;
+  background: rgba(0, 0, 0, 0.9);
+  color: #FFD700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  border: 2px solid #FFD700;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+}
+
+.interactable-label {
+  margin-top: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Type-specific styles */
+.interactable.coding_station .interactable-icon {
+  font-size: 56px;
+}
+
+.interactable.gate .interactable-icon {
+  font-size: 64px;
+}
